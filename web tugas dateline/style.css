@@ -1,0 +1,394 @@
+/* General Style */
+body {
+    background: linear-gradient(135deg, #e8f4f8 0%, #f0e8f8 50%, #f8e8f4 100%);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    color: #333;
+    min-height: 100vh;
+    -webkit-user-select: none; /* Prevent text selection on mobile */
+    -webkit-touch-callout: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.container {
+    max-width: 500px;
+    margin: 0 auto;
+    min-height: 100vh;
+    padding: 20px;
+    padding-bottom: 120px;
+}
+
+#page-home {
+    padding: 0;
+}
+
+#page-completed,
+#page-dateline {
+    padding: 0;
+}
+
+/* Page Content Visibility */
+.page-content {
+    display: block;
+    animation: fadeIn 0.3s ease-in;
+}
+
+.page-content.hidden {
+    display: none;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Area Input Tugas */
+.input-card {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    padding: 18px;
+    border-radius: 18px;
+    margin-bottom: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    flex-shrink: 0;
+}
+
+input, textarea {
+    padding: 12px;
+    border: 1px solid #eee;
+    border-radius: 12px;
+    outline: none;
+    font-family: inherit;
+    background-color: #fafafa;
+    transition: 0.3s;
+    -webkit-appearance: none; /* Remove default iOS styling */
+    -webkit-border-radius: 12px;
+}
+
+textarea {
+    resize: none;
+    height: 70px;
+}
+
+input:focus, textarea:focus {
+    border-color: #A2D2FF;
+    background-color: white;
+    box-shadow: 0 0 8px rgba(162, 210, 255, 0.2);
+}
+
+/* Tombol Tambah dengan Efek Pudar */
+.btn-add {
+    background: #A2D2FF;
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    opacity: 0.6; /* Kondisi awal pudar */
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(162, 210, 255, 0.2);
+    margin-top: 5px;
+    -webkit-appearance: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.btn-add:hover {
+    opacity: 1; /* Jadi solid pas di-hover */
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(162, 210, 255, 0.4);
+}
+
+.btn-add:active {
+    transform: translateY(0);
+    background: #85b8ff;
+}
+
+.section-title {
+    font-size: 14px;
+    color: #888;
+    margin: 20px 0 10px 15px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Kartu yang sudah selesai dibuat lebih pudar */
+.task-card.completed {
+    opacity: 0.6;
+    background: rgba(255, 255, 255, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.task-card.completed h3 {
+    text-decoration: line-through; /* Coret teks */
+    color: #888;
+}
+
+.btn-clear-all {
+    width: 100%;
+    background: none;
+    border: 1px dashed #ff6b6b;
+    color: #ff6b6b;
+    padding: 10px;
+    border-radius: 12px;
+    margin-top: 20px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: 0.3s;
+    -webkit-appearance: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.btn-clear-all:hover {
+    background: rgba(255, 107, 107, 0.1);
+}
+/* Daftar Tugas (Wadah Kartu) */
+#taskList {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.task-card {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    transition: 0.3s;
+}
+
+.task-card h3 {
+    margin: 0 0 8px 0;
+    color: #444;
+}
+
+.task-card p {
+    margin: 0 0 10px 0;
+}
+
+.countdown {
+    font-weight: bold;
+    color: #ff6b6b;
+    font-size: 14px;
+    background: rgba(255, 107, 107, 0.1);
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 8px;
+}
+
+/* Navbar Glassmorphism Floating di Tengah Bawah */
+.glass-nav-container {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 350px;
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 30px;
+    padding: 12px 5px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+}
+
+.nav-links {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links li a {
+    text-decoration: none;
+    color: #666;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 15px;
+    transition: 0.3s;
+    cursor: pointer;
+    -webkit-appearance: none;
+    -webkit-tap-highlight-color: transparent;
+    border-radius: 20px;
+}
+
+.nav-links li a:hover {
+    color: #A2D2FF;
+}
+
+.nav-links li a:active {
+    color: #A2D2FF;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 20px;
+}
+
+/* Mobile Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        padding: 20px;
+        padding-bottom: 120px;
+    }
+
+    .input-card {
+        padding: 20px;
+        border-radius: 20px;
+        gap: 12px;
+    }
+
+    input, textarea {
+        padding: 14px;
+        font-size: 16px;
+        border-radius: 12px;
+    }
+
+    textarea {
+        height: 90px;
+    }
+
+    .btn-add {
+        padding: 16px;
+        font-size: 16px;
+        border-radius: 12px;
+        min-height: 50px;
+    }
+
+    .task-card {
+        padding: 20px;
+        border-radius: 18px;
+        margin-bottom: 15px;
+    }
+
+    .task-card h3 {
+        font-size: 18px;
+        margin-bottom: 10px;
+    }
+
+    .task-card p {
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    .countdown {
+        font-size: 14px;
+        padding: 8px 16px;
+    }
+
+    .section-title {
+        font-size: 14px;
+        margin: 20px 0 15px 15px;
+    }
+
+    .glass-nav-container {
+        bottom: 20px;
+        width: 95%;
+        padding: 12px 8px;
+    }
+
+    .nav-links li a {
+        font-size: 14px;
+        padding: 10px 16px;
+        min-height: 48px;
+    }
+
+    .btn-clear-all {
+        padding: 16px;
+        font-size: 14px;
+        min-height: 50px;
+    }
+
+    h2 {
+        font-size: 24px;
+        margin: 20px 0 25px 0;
+    }
+}
+
+/* Extra Small Devices (Phones dengan layar sangat kecil) */
+@media (max-width: 480px) {
+    .container {
+        padding: 15px;
+        padding-bottom: 120px;
+    }
+
+    .input-card {
+        padding: 18px;
+        gap: 12px;
+        border-radius: 18px;
+    }
+
+    input, textarea {
+        padding: 12px;
+        font-size: 16px;
+        border-radius: 12px;
+    }
+
+    textarea {
+        height: 80px;
+    }
+
+    .btn-add {
+        padding: 14px;
+        font-size: 16px;
+        border-radius: 12px;
+        min-height: 48px;
+    }
+
+    .task-card {
+        padding: 18px;
+        border-radius: 16px;
+        margin-bottom: 12px;
+    }
+
+    .task-card h3 {
+        font-size: 16px;
+        margin-bottom: 8px;
+    }
+
+    .task-card p {
+        font-size: 13px;
+    }
+
+    .glass-nav-container {
+        width: 96%;
+        bottom: 15px;
+        padding: 10px 6px;
+        border-radius: 25px;
+    }
+
+    .nav-links li a {
+        font-size: 13px;
+        padding: 8px 14px;
+    }
+
+    .countdown {
+        font-size: 13px;
+        padding: 6px 12px;
+    }
+
+    .btn-clear-all {
+        padding: 14px;
+        font-size: 13px;
+    }
+
+    h2 {
+        font-size: 22px;
+        margin: 15px 0 20px 0;
+    }
+}

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>List Tugas</title>
+    <link rel="stylesheet" href="style.css">
+</head> 
+<body>
+
+    <nav class="glass-nav-container">
+        <ul class="nav-links">
+            <li><a href="#" onclick="showPage('home')">Home</a></li>
+            <li><a href="#" onclick="showPage('completed')">Tugas Selesai</a></li>
+            <li><a href="#" onclick="showPage('dateline')">Dateline</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <!-- HOME PAGE -->
+        <div id="page-home" class="page-content">
+            <div class="input-card">
+                <input type="text" id="taskInput" placeholder="Nama tugas (contoh: Branding Design)">
+                <textarea id="descInput" placeholder="Detail tugasnya apa?"></textarea>
+                <input type="datetime-local" id="dateInput">
+                <button onclick="createNewTask()" class="btn-add">Tambah Tugas</button>
+            </div>
+        </div>
+
+        <!-- TUGAS SELESAI PAGE -->
+        <div id="page-completed" class="page-content hidden">
+            <h2 style="text-align: center; color: #333; margin-bottom: 20px;">Tugas Selesai ✅</h2>
+            <div id="completedList"></div>
+            <button onclick="clearAllCompleted()" class="btn-clear-all">Hapus Semua Tugas Selesai</button>
+        </div>
+
+        <!-- DATELINE PAGE -->
+        <div id="page-dateline" class="page-content hidden">
+            <h2 style="text-align: center; color: #333; margin-bottom: 20px;">Daftar Tugas (Dateline)</h2>
+            <div id="datelineList"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
